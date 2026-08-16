@@ -10,7 +10,7 @@ import {
   FileText, Shield, Hexagon, Layers, Database, GitBranch, Cpu,
   Workflow, Target, Award, Flame, LogIn, LogOut, KeyRound, Upload,
   CreditCard, Receipt, FileCheck, Ban, Loader2, HelpCircle, Command, Info,
-  ChevronLeft, ChevronRight
+  ChevronLeft, ChevronRight, Sun, Moon
 } from 'lucide-react';
 
 import { mockUsers } from './data/mockData';
@@ -1388,6 +1388,9 @@ export default function App() {
   const [chainTablePage, setChainTablePage] = useState(1);
   const CHAIN_TABLE_PER_PAGE = 10;
 
+  // Light/Dark mode toggle
+  const [lightMode, setLightMode] = useState(false);
+
   // RFQ / Quote / PO state management
   const [selectedRFQ, setSelectedRFQ] = useState<RFQ | null>(null);
   const [selectedQuote, setSelectedQuote] = useState<Quote | null>(null);
@@ -1733,7 +1736,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050507] text-white flex flex-col overflow-hidden">
+    <div data-theme={lightMode ? 'light' : 'dark'} className="min-h-screen bg-[#050507] text-white flex flex-col overflow-hidden">
       {/* Top Bar */}
       <header className="h-14 border-b border-white/5 bg-black/50 backdrop-blur-2xl sticky top-0 z-40 flex items-center px-4 gap-4">
         <div className="flex items-center gap-3">
@@ -1773,6 +1776,9 @@ export default function App() {
             <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full" />
           </button>
           <div className="w-px h-6 bg-white/10 mx-1 hidden sm:block" />
+          <button onClick={() => setLightMode(!lightMode)} className="p-2 hover:bg-white/5 rounded-lg transition hidden sm:flex items-center justify-center" title={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}>
+            {lightMode ? <Moon className="w-4 h-4 text-slate-400" /> : <Sun className="w-4 h-4 text-amber-400" />}
+          </button>
           <button onClick={() => setShowLoginModal(true)} className="flex items-center gap-2 pl-2 hover:bg-white/5 rounded-lg transition p-1">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-black font-medium text-xs">{currentUser?.avatar || 'AK'}</div>
             <div className="hidden sm:block text-left">
@@ -1935,7 +1941,7 @@ export default function App() {
                       <h3 className="font-[550] text-[13px] mb-3 flex items-center gap-2"><AlertTriangle className="w-3.5 h-3.5 text-amber-500" /> Active Alerts</h3>
                       <div className="space-y-2.5">
                         {[{line:'L4', issue:'Needle breakage ↑', time:'4m ago', sev:'high'}, {line:'L2', issue:'Thread tension', time:'12m ago', sev:'med'}, {line:'L6', issue:'Scheduled maintenance', time:'1h', sev:'low'}].map(a => (
-                          <div key={a.line} className="flex items-start gap-2.5 p-2.5 -mx-2.5 rounded-xl hover:bg-white/5 cursor-pointer transition">
+                          <div key={a.line} className="flex items-start gap-2.5 p-2.5 -mx-2.5 rounded-xl hover:bg-white/5 cursor-pointer transition" onClick={() => addToast('warning', `Alert: ${a.line} — ${a.issue}`)}>
                             <div className={`w-1.5 h-1.5 rounded-full mt-1.5 ${a.sev==='high'?'bg-red-500':a.sev==='med'?'bg-amber-500':'bg-sky-500'}`} />
                             <div className="flex-1 min-w-0"><div className="text-[12px] leading-snug"><span className="font-mono text-slate-400">{a.line}</span> • {a.issue}</div><div className="text-[11px] text-slate-600 mt-0.5">{a.time}</div></div>
                           </div>
@@ -2115,7 +2121,7 @@ export default function App() {
                         { time: '13:47', factory: 'Factory Floor - Main Plant', event: 'Worker attendance 94% - Shift B', product: 'Organic Tee', status: 'ok', icon: Users },
                         { time: '13:41', factory: 'Saigon Garments', event: 'Certificate expiring - Oeko-Tex in 23 days', product: 'Recycled Fleece', status: 'warn', icon: AlertTriangle },
                       ].map((log, i) => (
-                        <div key={i} className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.02] transition group cursor-pointer">
+                        <div key={i} className="flex items-start gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.02] transition group cursor-pointer" onClick={() => addToast('info', `${log.factory}: ${log.event}`)}>
                           <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${log.status==='ok'?'bg-emerald-500/10 border border-emerald-500/20':'bg-amber-500/10 border border-amber-500/20'}`}>
                             <log.icon className={`w-3.5 h-3.5 ${log.status==='ok'?'text-emerald-400':'text-amber-400'}`} />
                           </div>
@@ -2147,7 +2153,7 @@ export default function App() {
                           { order: 'PO-8849', product: 'Linen Dress', dpp: 'Draft', score: 76, status: 'yellow' },
                           { order: 'PO-8850', product: 'Merino Sweater', dpp: 'Missing', score: 45, status: 'red' },
                         ].map(item => (
-                          <div key={item.order} className="flex items-center justify-between p-2.5 -mx-2.5 rounded-lg hover:bg-white/5 cursor-pointer">
+                          <div key={item.order} className="flex items-center justify-between p-2.5 -mx-2.5 rounded-lg hover:bg-white/5 cursor-pointer" onClick={() => { setBuyerView('dpp-vault'); addToast('info', `Viewing DPP for ${item.product} — ${item.dpp}`); }}>
                             <div className="flex items-center gap-2.5">
                               <div className={`w-1.5 h-7 rounded-full ${item.status==='green'?'bg-emerald-500':item.status==='yellow'?'bg-amber-500':'bg-red-500'}`} />
                               <div>
@@ -4288,7 +4294,7 @@ export default function App() {
                       { product: 'Merino Wool Sweater', sku: 'MW-SWTR-004', factory: 'Istanbul Wool Co', status: 'published', carbon: 4.2, water: 520, blockchain: '0x9d4e...a2b5', date: '2026-08-15' },
                       { product: 'Tencel Activewear', sku: 'TN-ACTV-005', factory: 'Vietnam Textile Co', status: 'verified', carbon: 1.5, water: 180, blockchain: '0x1f6a...c4d8', date: '2026-08-12' },
                     ].map(dpp => (
-                      <div key={dpp.sku} className="px-4 py-3.5 hover:bg-white/[0.02] cursor-pointer transition flex items-center gap-4">
+                      <div key={dpp.sku} className="px-4 py-3.5 hover:bg-white/[0.02] cursor-pointer transition flex items-center gap-4" onClick={() => setSelectedDPP({ id: dpp.sku, product: dpp.product, sku: dpp.sku, materials: [{ name: dpp.product.split(' ')[0] + ' Material', percent: 100, origin: dpp.factory.split(' ').pop() || 'Global' }], carbon: dpp.carbon, water: dpp.water, status: dpp.status as any, qrCode: 'textilegrid.id/dpp/' + dpp.sku.toLowerCase() })}>
                         <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
                           <QrCode className="w-5 h-5 text-slate-400" />
                         </div>
@@ -6638,6 +6644,84 @@ export default function App() {
         html { scrollbar-width: thin; scrollbar-color: #27272a transparent; }
         body { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; background: #050507; color: white; -webkit-font-smoothing: antialiased; }
         .font-mono { font-family: 'Fragment Mono', ui-monospace, monospace; }
+
+        /* ===== LIGHT THEME — Clean 2026 Startup Style ===== */
+        [data-theme="light"] body { background: #ffffff !important; color: #111827 !important; }
+        [data-theme="light"] html { scrollbar-color: #d1d5db transparent; }
+
+        /* Main dark backgrounds → white */
+        [data-theme="light"] .bg-\[\#050507\] { background-color: #ffffff !important; }
+        [data-theme="light"] .bg-\[\#0B0B0F\] { background-color: #ffffff !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }
+        [data-theme="light"] .bg-slate-900 { background-color: #ffffff !important; }
+        [data-theme="light"] .bg-slate-950 { background-color: #ffffff !important; }
+        [data-theme="light"] .bg-black\/50 { background-color: rgba(255,255,255,0.85) !important; backdrop-filter: blur(12px) !important; }
+        [data-theme="light"] .bg-black\/80 { background-color: rgba(241,245,249,0.92) !important; }
+        [data-theme="light"] .bg-black\/90 { background-color: rgba(241,245,249,0.95) !important; }
+
+        /* Subtle dark backgrounds → light gray */
+        [data-theme="light"] .bg-white\/5 { background-color: #f5f6f8 !important; }
+        [data-theme="light"] .bg-white\/10 { background-color: #eef0f4 !important; }
+        [data-theme="light"] .bg-white\/15 { background-color: #e8eaef !important; }
+        [data-theme="light"] .bg-white\/20 { background-color: #e2e5eb !important; }
+        [data-theme="light"] .bg-white\/\[0\.02\] { background-color: #f9fafb !important; }
+        [data-theme="light"] .bg-white\/\[0\.03\] { background-color: #f5f6f8 !important; }
+        [data-theme="light"] .bg-white\/\[0\.04\] { background-color: #f0f1f5 !important; }
+        [data-theme="light"] .hover\:bg-white\/5:hover { background-color: #eef0f4 !important; }
+        [data-theme="light"] .hover\:bg-white\/10:hover { background-color: #e2e5eb !important; }
+        [data-theme="light"] .hover\:bg-white\/\[0\.02\]:hover { background-color: #f0f1f5 !important; }
+        [data-theme="light"] .bg-black\/50 { background-color: rgba(255,255,255,0.9) !important; }
+
+        /* Text colors */
+        [data-theme="light"] .text-white { color: #111827 !important; }
+        [data-theme="light"] .text-slate-200 { color: #4b5563 !important; }
+        [data-theme="light"] .text-slate-300 { color: #4b5563 !important; }
+        [data-theme="light"] .text-slate-400 { color: #6b7280 !important; }
+        [data-theme="light"] .text-slate-500 { color: #6b7280 !important; }
+        [data-theme="light"] .text-slate-600 { color: #9ca3af !important; }
+        [data-theme="light"] .text-slate-700 { color: #9ca3af !important; }
+        [data-theme="light"] .placeholder\:text-slate-600::placeholder { color: #9ca3af !important; }
+
+        /* Border colors */
+        [data-theme="light"] .border-white\/5 { border-color: #e5e7eb !important; }
+        [data-theme="light"] .border-white\/10 { border-color: #e5e7eb !important; }
+        [data-theme="light"] .border-white\/15 { border-color: #d1d5db !important; }
+        [data-theme="light"] .border-white\/20 { border-color: #d1d5db !important; }
+        [data-theme="light"] .border-white\/25 { border-color: #d1d5db !important; }
+        [data-theme="light"] .border-white\/30 { border-color: #cbd5e1 !important; }
+        [data-theme="light"] .border-slate-800 { border-color: #e5e7eb !important; }
+        [data-theme="light"] .hover\:border-white\/10:hover { border-color: #d1d5db !important; }
+        [data-theme="light"] .hover\:border-white\/15:hover { border-color: #d1d5db !important; }
+        [data-theme="light"] .hover\:border-white\/20:hover { border-color: #9ca3af !important; }
+        [data-theme="light"] .hover\:border-amber-500\/20:hover { border-color: #f59e0b !important; }
+        [data-theme="light"] .hover\:border-emerald-500\/50:hover { border-color: #10b981 !important; }
+        [data-theme="light"] .hover\:border-sky-500\/50:hover { border-color: #0ea5e9 !important; }
+        [data-theme="light"] .hover\:border-red-500\/50:hover { border-color: #ef4444 !important; }
+        [data-theme="light"] .hover\:border-violet-500\/50:hover { border-color: #8b5cf6 !important; }
+        [data-theme="light"] .focus\:border-amber-500\/50:focus { border-color: #f59e0b !important; }
+
+        /* Gradient overlays (used on images) */
+        [data-theme="light"] .from-slate-950 { --tw-gradient-from: #ffffff !important; }
+        [data-theme="light"] .via-slate-950\/60 { --tw-gradient-to: rgba(255,255,255,0) !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(255,255,255,0.6) !important; }
+        [data-theme="light"] .to-slate-950 { --tw-gradient-to: #ffffff !important; }
+        [data-theme="light"] .from-slate-950\/60 { --tw-gradient-from: rgba(255,255,255,0.6) !important; }
+        [data-theme="light"] .to-transparent { --tw-gradient-to: transparent !important; }
+
+        /* Dividers */
+        [data-theme="light"] .divide-white\/\[0\.03\] > :not([hidden]) ~ :not([hidden]) { border-color: #f0f1f5 !important; }
+        [data-theme="light"] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: #e5e7eb !important; }
+        [data-theme="light"] .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: #e5e7eb !important; }
+
+        /* Input / form elements */
+        [data-theme="light"] .bg-white\/5 { background-color: #f5f6f8 !important; }
+        [data-theme="light"] input, [data-theme="light"] textarea, [data-theme="light"] select { color: #111827 !important; }
+        [data-theme="light"] input::placeholder, [data-theme="light"] textarea::placeholder { color: #9ca3af !important; }
+
+        /* Mobile menu hamburger */
+        [data-theme="light"] .bg-white.rounded-full { background-color: #111827 !important; }
+
+        /* Chart/grid lines */
+        [data-theme="light"] .stroke-white\/10 { stroke: #e5e7eb !important; }
+        [data-theme="light"] .stroke-white\/20 { stroke: #d1d5db !important; }
       `}</style>
     </div>
   );
