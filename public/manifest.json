@@ -1,0 +1,16 @@
+{
+  "name": "TEXTILE GRID",
+  "short_name": "TextileGrid",
+  "description": "Unified operating system for the textile industry",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#F59E0B",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "32x32", "type": "image/svg+xml" },
+    { "src": "/favicon.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "/favicon.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ],
+  "categories": ["business", "productivity"]
+}
