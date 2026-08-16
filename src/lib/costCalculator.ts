@@ -371,10 +371,10 @@ export function calculateEPR(config: CostConfig): EprBreakdown {
       const cost = fabricKg * epr.textile * mat.eprMultiplier;
       fabricEprCost += cost;
       if (mat.eprMultiplier > 1.0) {
-        materialNotes.push(`${mat.name}: +${((mat.eprMultiplier - 1) * 100).toFixed(0)}% EPR surcharge`);
+        materialNotes.push(`${mat.name}: +${(((mat.eprMultiplier - 1) * 100) ?? 0).toFixed(0)}% EPR surcharge`);
       }
       if (mat.eprMultiplier < 0.8 && !mat.recyclable) {
-        savingsTips.push(`Switch to ${mat.name} to save $${((cost * (1 - mat.eprMultiplier)) / quantity).toFixed(2)}/unit on EPR`);
+        savingsTips.push(`Switch to ${mat.name} to save $${(((cost * (1 - mat.eprMultiplier)) / quantity) ?? 0).toFixed(2)}/unit on EPR`);
       }
     }
   }
@@ -424,19 +424,19 @@ export function calculateEPR(config: CostConfig): EprBreakdown {
 
   // Add recycling tips
   if (!includeRecycling && materials.some(m => ['organic-cotton', 'recycled-poly', 'linen', 'hemp', 'deadstock'].includes(m))) {
-    savingsTips.push(`Enable recycling program to save $${(recyclingCredit / quantity).toFixed(2)}/unit and reduce disposal costs`);
+    savingsTips.push(`Enable recycling program to save $${((recyclingCredit / quantity) ?? 0).toFixed(2)}/unit and reduce disposal costs`);
   }
   if (trims.includes('zip-plastic') && !trims.includes('zip-ykk')) {
     savingsTips.push(`Switch to metal zips to reduce EPR by 20% and improve recyclability`);
   }
   if (trims.includes('button-plastic') && !trims.includes('button-coconut')) {
-    savingsTips.push(`Coconut buttons reduce EPR by 67% vs plastic — save $${(0.05 * quantity / 1000 * epr.textile).toFixed(2)}/unit`);
+    savingsTips.push(`Coconut buttons reduce EPR by 67% vs plastic — save $${((0.05 * quantity / 1000 * epr.textile) ?? 0).toFixed(2)}/unit`);
   }
   if (packaging === 'polybag-standard' && !packaging.includes('recycled')) {
     savingsTips.push(`Switch to recycled polybag to reduce packaging EPR by 33%`);
   }
   if (materials.includes('virgin-poly') && materials.includes('organic-cotton')) {
-    savingsTips.push(`Replace virgin polyester with recycled to save $${(0.40 * quantity / 1000 * epr.textile).toFixed(2)}/unit on EPR`);
+    savingsTips.push(`Replace virgin polyester with recycled to save $${((0.40 * quantity / 1000 * epr.textile) ?? 0).toFixed(2)}/unit on EPR`);
   }
 
   return {
@@ -620,9 +620,9 @@ export function formatCurrency(value: number): string {
 }
 
 export function formatCurrencyCompact(value: number): string {
-  if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
-  if (value >= 1000) return `$${(value / 1000).toFixed(1)}k`;
-  return `$${value.toFixed(2)}`;
+  if (value >= 1000000) return `$${((value / 1000000) ?? 0).toFixed(1)}M`;
+  if (value >= 1000) return `$${((value / 1000) ?? 0).toFixed(1)}k`;
+  return `$${(value ?? 0).toFixed(2)}`;
 }
 
 // ==================== COMPARISON ENGINE ====================

@@ -1581,7 +1581,7 @@ export default function App() {
       }]
     };
     mockPurchaseOrders.push(newPO);
-    addToast('success', `PO awarded to ${quote.factoryName}. $${(quote.totalPrice / 1000).toFixed(0)}k value.`);
+    addToast('success', `PO awarded to ${quote.factoryName}. $${((quote.totalPrice / 1000) ?? 0).toFixed(0)}k value.`);
     setSelectedPO(newPO);
   }, []);
 
@@ -1641,7 +1641,7 @@ export default function App() {
       changes: [],
     };
     mockPurchaseOrders.push(newPO);
-    addToast('success', `PO awarded to ${quote.factoryName}. $${(quote.totalPrice / 1000).toFixed(0)}k value.`);
+    addToast('success', `PO awarded to ${quote.factoryName}. $${((quote.totalPrice / 1000) ?? 0).toFixed(0)}k value.`);
     setSelectedPO(newPO);
   }, []);
 
@@ -1813,7 +1813,7 @@ export default function App() {
                   <Activity className="w-4 h-4 text-amber-500" />
                   <div>
                     <div className="text-[11px] text-amber-500/80">Live Status</div>
-                    <div className="text-lg font-mono font-[650]">{role==='factory'?liveOEE.toFixed(1):'94.2'}%</div>
+                    <div className="text-lg font-mono font-[650]">{role==='factory'?(liveOEE ?? 0).toFixed(1):'94.2'}%</div>
                   </div>
                 </div>
               </div>
@@ -1828,7 +1828,7 @@ export default function App() {
           <div className="p-3">
             <div className="px-2.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 mb-3">
               <div className="flex items-center gap-2 mb-1"><Activity className="w-3.5 h-3.5 text-amber-500" /><span className="text-[11px] font-medium text-amber-500/90 uppercase tracking-wide">Live Status</span></div>
-              <div className="flex items-baseline gap-2"><span className="text-2xl font-[650] font-mono text-white">{role === 'factory' ? liveOEE.toFixed(1) : '94.2'}%</span><span className="text-xs text-slate-400">{role === 'factory' ? 'OEE' : 'OTIF'}</span></div>
+              <div className="flex items-baseline gap-2"><span className="text-2xl font-[650] font-mono text-white">{role === 'factory' ?(liveOEE ?? 0).toFixed(1) : '94.2'}%</span><span className="text-xs text-slate-400">{role === 'factory' ? 'OEE' : 'OTIF'}</span></div>
             </div>
           </div>
           <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto">
@@ -1886,8 +1886,8 @@ export default function App() {
                 {/* KPI Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   {[
-                    { label: 'Overall OEE', value: `${liveOEE.toFixed(1)}%`, sub: '+2.4% vs target', icon: Gauge, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-                    { label: 'Output Today', value: totalOutput.toLocaleString(), sub: 'of 2,450 target', icon: Package, color: 'text-sky-400', bg: 'bg-sky-500/10' },
+                    { label: 'Overall OEE', value: `${(liveOEE ?? 0).toFixed(1)}%`, sub: '+2.4% vs target', icon: Gauge, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+                    { label: 'Output Today', value:(totalOutput ?? 0).toLocaleString(), sub: 'of 2,450 target', icon: Package, color: 'text-sky-400', bg: 'bg-sky-500/10' },
                     { label: 'Active Orders', value: '6', sub: '2 urgent', icon: ClipboardList, color: 'text-amber-400', bg: 'bg-amber-500/10' },
                     { label: 'QC Pass', value: '98.7%', sub: 'Last 1,000 pcs', icon: Shield, color: 'text-violet-400', bg: 'bg-violet-500/10' },
                   ].map(kpi => (
@@ -2014,7 +2014,7 @@ export default function App() {
                   <div className="grid grid-cols-5 border-b border-white/5 bg-white/[0.02]"><button onClick={()=>addToast('info', 'Showing active orders (4)')} className="px-4 py-2.5 text-xs font-medium border-b-2 border-white">Active (4)</button><button onClick={()=>addToast('info', 'Showing RFQs (1)')} className="px-4 py-2.5 text-xs text-slate-500 hover:text-slate-300">RFQs (1)</button><button onClick={()=>addToast('info', 'Showing completed orders')} className="px-4 py-2.5 text-xs text-slate-500 hover:text-slate-300">Completed</button></div>
                   <div className="divide-y divide-white/[0.03]">{mockOrders.map(o => (
                     <div key={o.id} className="p-4 hover:bg-white/[0.02] cursor-pointer transition" onClick={() => setSelectedOrder(o)}>
-                      <div className="flex items-start gap-4"><div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${o.priority==='urgent'?'bg-red-500/10 border-red-500/20 text-red-400':o.priority==='high'?'bg-amber-500/10 border-amber-500/20 text-amber-400':'bg-white/5 border-white/10 text-slate-400'}`}><Flame className="w-4 h-4" /></div><div className="flex-1 min-w-0"><div className="flex items-baseline gap-2 flex-wrap"><span className="font-mono text-[13px] text-amber-400">{o.po}</span><span className="text-[13px]">{o.buyer}</span><span className="text-slate-600">•</span><span className="text-[13px] text-slate-300">{o.product}</span></div><div className="flex items-center gap-4 mt-2"><div className="flex items-center gap-2"><div className="w-28 h-1.5 bg-white/5 rounded-full overflow-hidden"><div className="h-full bg-white rounded-full" style={{width: `${o.progress}%`}} /></div><span className="text-[11px] font-mono text-slate-500">{o.progress}%</span></div><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] text-slate-500">{o.qty.toLocaleString()} pcs</span><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] text-slate-500">Due {o.dueDate}</span><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] font-mono text-emerald-400">${(o.value/1000).toFixed(0)}k</span></div></div><ChevronDown className="-rotate-90 w-4 h-4 text-slate-600" /></div>
+                      <div className="flex items-start gap-4"><div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${o.priority==='urgent'?'bg-red-500/10 border-red-500/20 text-red-400':o.priority==='high'?'bg-amber-500/10 border-amber-500/20 text-amber-400':'bg-white/5 border-white/10 text-slate-400'}`}><Flame className="w-4 h-4" /></div><div className="flex-1 min-w-0"><div className="flex items-baseline gap-2 flex-wrap"><span className="font-mono text-[13px] text-amber-400">{o.po}</span><span className="text-[13px]">{o.buyer}</span><span className="text-slate-600">•</span><span className="text-[13px] text-slate-300">{o.product}</span></div><div className="flex items-center gap-4 mt-2"><div className="flex items-center gap-2"><div className="w-28 h-1.5 bg-white/5 rounded-full overflow-hidden"><div className="h-full bg-white rounded-full" style={{width: `${o.progress}%`}} /></div><span className="text-[11px] font-mono text-slate-500">{o.progress}%</span></div><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] text-slate-500">{(o.qty ?? 0).toLocaleString()} pcs</span><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] text-slate-500">Due {o.dueDate}</span><span className="text-[11px] text-slate-600">•</span><span className="text-[11px] font-mono text-emerald-400">${((o.value/1000) ?? 0).toFixed(0)}k</span></div></div><ChevronDown className="-rotate-90 w-4 h-4 text-slate-600" /></div>
                     </div>
                   ))}</div>
                 </div>
@@ -2231,7 +2231,7 @@ export default function App() {
                               </td>
                               <td className="px-4 py-3">
                                 <div className="text-[13px]">{o.product}</div>
-                                <div className="text-[11px] text-slate-500">{o.qty.toLocaleString()} pcs • ${(o.value/1000).toFixed(0)}k</div>
+                                <div className="text-[11px] text-slate-500">{(o.qty ?? 0).toLocaleString()} pcs • ${((o.value/1000) ?? 0).toFixed(0)}k</div>
                               </td>
                               <td className="px-4 py-3">
                                 <div className="flex items-center gap-1.5">
@@ -2656,7 +2656,7 @@ export default function App() {
                                   <span className="text-[11px] text-slate-500">{factory.country}</span>
                                 </div>
                               </div>
-                              <div className="text-[11px] text-slate-500">{factory.type} • {factory.workers.toLocaleString()} workers • {factory.certifications.join(', ')}</div>
+                              <div className="text-[11px] text-slate-500">{factory.type} • {(factory.workers ?? 0).toLocaleString()} workers • {factory.certifications.join(', ')}</div>
                               {/* Total Cost Estimate with Materials & EPR */}
                               {(() => {
                                 const totalCost = calculateTotalCost({
@@ -2697,7 +2697,7 @@ export default function App() {
                                     </div>
                                     {totalCost.savings > 0 && (
                                       <div className="text-[10px] text-emerald-400 flex items-center gap-1">
-                                        <Zap className="w-3 h-3" /> Saving ${(totalCost.savings / (rfqBuilderData.qty || 5000)).toFixed(2)}/unit vs default config
+                                        <Zap className="w-3 h-3" /> Saving ${((totalCost.savings / (rfqBuilderData.qty || 5000)) ?? 0).toFixed(2)}/unit vs default config
                                       </div>
                                     )}
                                   </div>
@@ -2822,7 +2822,7 @@ export default function App() {
                         <div className="grid grid-cols-2 gap-3 text-[12px]">
                           <div><div className="text-slate-500">Product</div><div className="text-white">{rfqBuilderData.productName || '—'}</div></div>
                           <div><div className="text-slate-500">Category</div><div className="text-white">{rfqBuilderData.category}</div></div>
-                          <div><div className="text-slate-500">Quantity</div><div className="text-white font-mono">{rfqBuilderData.qty.toLocaleString()}</div></div>
+                          <div><div className="text-slate-500">Quantity</div><div className="text-white font-mono">{(rfqBuilderData.qty ?? 0).toLocaleString()}</div></div>
                           <div><div className="text-slate-500">Target Price</div><div className="text-white font-mono">${rfqBuilderData.targetPrice}</div></div>
                           <div><div className="text-slate-500">Delivery</div><div className="text-white">{rfqBuilderData.deliveryDate || '—'}</div></div>
                           <div><div className="text-slate-500">Incoterm</div><div className="text-white">{rfqBuilderData.incoterm} / {rfqBuilderData.paymentTerms}</div></div>
@@ -3018,7 +3018,7 @@ export default function App() {
                         <div className="flex items-center gap-4 text-right">
                           <div><div className="text-[10px] text-slate-500">Inspected</div><div className="text-[12px] font-mono">{ins.inspected}</div></div>
                           <div><div className="text-[10px] text-slate-500">Defects</div><div className="text-[12px] font-mono text-red-400">{ins.defects}</div></div>
-                          <div><div className="text-[10px] text-slate-500">Rate</div><div className="text-[12px] font-mono">{(ins.defects/ins.inspected*100).toFixed(1)}%</div></div>
+                          <div><div className="text-[10px] text-slate-500">Rate</div><div className="text-[12px] font-mono">{((ins.defects/ins.inspected*100) ?? 0).toFixed(1)}%</div></div>
                         </div>
                       </div>
                     ))}
@@ -3102,7 +3102,7 @@ export default function App() {
                         </div>
                         <div className="text-[11px] text-slate-500 mb-2">{s.time}</div>
                         <div className="text-[22px] font-mono font-[600] leading-none">{s.present}<span className="text-[11px] text-slate-500">/{s.workers}</span></div>
-                        <div className="text-[10px] text-slate-500 mt-1">{(s.present/s.workers*100||0).toFixed(0)}% attendance</div>
+                        <div className="text-[10px] text-slate-500 mt-1">{((s.present/s.workers*100||0) ?? 0).toFixed(0)}% attendance</div>
                       </div>
                     ))}
                   </div>
@@ -3161,8 +3161,8 @@ export default function App() {
                           <div className="text-[12px] text-slate-500 mt-0.5">{po.buyer} • {po.product}</div>
                         </div>
                         <div className="text-right">
-                          <div className="text-[15px] font-mono font-[600]">${(po.totalValue/1000).toFixed(0)}k</div>
-                          <div className="text-[10px] text-slate-600">{po.qty.toLocaleString()} pcs</div>
+                          <div className="text-[15px] font-mono font-[600]">${((po.totalValue/1000) ?? 0).toFixed(0)}k</div>
+                          <div className="text-[10px] text-slate-600">{(po.qty ?? 0).toLocaleString()} pcs</div>
                         </div>
                       </div>
 
@@ -3252,7 +3252,7 @@ export default function App() {
                                 <span className={`px-1.5 py-0.5 rounded text-[10px] border ${rfq.status==='awarded'?'bg-emerald-500/10 text-emerald-400 border-emerald-500/20':rfq.status==='quoted'?'bg-sky-500/10 text-sky-400 border-sky-500/20':'bg-white/5 text-slate-400 border-white/10'}`}>{rfq.status}</span>
                               </div>
                               <div className="flex items-center gap-3 mt-1">
-                                <span className="text-[11px] text-slate-500">{rfq.product} • {rfq.qty.toLocaleString()} pcs</span>
+                                <span className="text-[11px] text-slate-500">{rfq.product} • {(rfq.qty ?? 0).toLocaleString()} pcs</span>
                                 <span className="text-[11px] text-slate-600">•</span>
                                 <span className="text-[11px] text-slate-500">Target: ${rfq.targetPrice}/pc</span>
                                 <span className="text-[11px] text-slate-600">•</span>
@@ -3262,7 +3262,7 @@ export default function App() {
                             <div className="text-right">
                               {bestQuote ? (
                                 <>
-                                  <div className="text-[13px] font-mono text-emerald-400">${bestQuote.unitPrice.toFixed(2)}</div>
+                                  <div className="text-[13px] font-mono text-emerald-400">${(bestQuote.unitPrice ?? 0).toFixed(2)}</div>
                                   <div className="text-[10px] text-slate-500">Best quote • {quotes.length} received</div>
                                 </>
                               ) : (
@@ -3421,7 +3421,7 @@ export default function App() {
                       <div className="grid grid-cols-3 gap-2 py-3 border-y border-white/5 mb-3">
                         <div>
                           <div className="text-[10px] text-slate-500">Workers</div>
-                          <div className="text-[13px] font-mono">{factory.workers.toLocaleString()}</div>
+                          <div className="text-[13px] font-mono">{(factory.workers ?? 0).toLocaleString()}</div>
                         </div>
                         <div>
                           <div className="text-[10px] text-slate-500">EU Duty</div>
@@ -3710,7 +3710,7 @@ export default function App() {
                             <div className="grid grid-cols-2 gap-2">
                               <div className="p-3 rounded-xl bg-white/5 border border-white/5">
                                 <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Workers</div>
-                                <div className="text-[16px] font-mono font-semibold">{chainSelectedNode.workers.toLocaleString()}</div>
+                                <div className="text-[16px] font-mono font-semibold">{(chainSelectedNode.workers ?? 0).toLocaleString()}</div>
                               </div>
                               <div className="p-3 rounded-xl bg-white/5 border border-white/5">
                                 <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Location</div>
@@ -3722,7 +3722,7 @@ export default function App() {
                               </div>
                               <div className="p-3 rounded-xl bg-white/5 border border-white/5">
                                 <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Coordinates</div>
-                                <div className="text-[11px] font-mono">{chainSelectedNode.lat.toFixed(2)}, {chainSelectedNode.lng.toFixed(2)}</div>
+                                <div className="text-[11px] font-mono">{(chainSelectedNode.lat ?? 0).toFixed(2)}, {(chainSelectedNode.lng ?? 0).toFixed(2)}</div>
                               </div>
                             </div>
 
@@ -4080,7 +4080,7 @@ export default function App() {
                               <td className="px-4 py-3 text-[12px]">{inv.poId}</td>
                               <td className="px-4 py-3 text-[12px]">{inv.supplier}</td>
                               <td className="px-4 py-3">
-                                <div className="text-[13px] font-mono">${inv.amount.toLocaleString()}</div>
+                                <div className="text-[13px] font-mono">${(inv.amount ?? 0).toLocaleString()}</div>
                                 <div className="text-[10px] text-slate-500">{inv.currency}</div>
                               </td>
                               <td className="px-4 py-3">
@@ -4112,10 +4112,10 @@ export default function App() {
                           <div className="flex items-center justify-between mb-3">
                             <div>
                               <div className="text-[13px] font-medium">{inv.poId} • {inv.supplier}</div>
-                              <div className="text-[11px] text-slate-500">Total PO Value: ${(inv.amount / 0.3).toLocaleString()}</div>
+                              <div className="text-[11px] text-slate-500">Total PO Value: ${((inv.amount / 0.3) ?? 0).toLocaleString()}</div>
                             </div>
                             <div className="text-right">
-                              <div className="text-[13px] font-mono">${inv.amount.toLocaleString()}</div>
+                              <div className="text-[13px] font-mono">${(inv.amount ?? 0).toLocaleString()}</div>
                               <div className="text-[10px] text-slate-500">Current</div>
                             </div>
                           </div>
@@ -4129,7 +4129,7 @@ export default function App() {
                                 <div className="h-2 bg-white/5 rounded-full overflow-hidden">
                                   <div className={`h-full rounded-full ${m.status==='paid'?'bg-emerald-500':m.status==='sent'?'bg-sky-500':'bg-white/10'}`} style={{width: `${m.percent}%`}} />
                                 </div>
-                                <div className="text-[10px] text-slate-500 mt-0.5">${m.amount.toLocaleString()}</div>
+                                <div className="text-[10px] text-slate-500 mt-0.5">${(m.amount ?? 0).toLocaleString()}</div>
                               </div>
                             ))}
                           </div>
@@ -4193,7 +4193,7 @@ export default function App() {
                             <div className="h-full bg-emerald-500 rounded-full" style={{width: `${c.pct}%`}} />
                           </div>
                           <div className="w-20 text-right">
-                            <div className="text-[12px] font-mono">{c.kg.toLocaleString()} kg</div>
+                            <div className="text-[12px] font-mono">{(c.kg ?? 0).toLocaleString()} kg</div>
                             <div className="text-[10px] text-slate-500">{c.pct}%</div>
                           </div>
                         </div>
@@ -4340,7 +4340,7 @@ export default function App() {
                       <span className="font-mono text-amber-400 text-[13px]">{selectedOrder.po}</span>
                       <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium border ${selectedOrder.priority==='urgent'?'bg-red-500/10 text-red-400 border-red-500/20':selectedOrder.priority==='high'?'bg-amber-500/10 text-amber-400 border-amber-500/20':'bg-white/5 text-slate-400 border-white/10'}`}>{selectedOrder.priority}</span>
                     </div>
-                    <div className="text-[12px] text-slate-500">{selectedOrder.buyer} • {selectedOrder.product} • {selectedOrder.qty.toLocaleString()} pcs</div>
+                    <div className="text-[12px] text-slate-500">{selectedOrder.buyer} • {selectedOrder.product} • {(selectedOrder.qty ?? 0).toLocaleString()} pcs</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -4354,11 +4354,11 @@ export default function App() {
                   {/* Top Metrics */}
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                     {[
-                      {l:'Quantity',v:selectedOrder.qty.toLocaleString(),s:'5,000 ordered'},
-                      {l:'Value',v:`$${(selectedOrder.value/1000).toFixed(0)}k`,s:'$17.50/unit'},
+                      {l:'Quantity',v:(selectedOrder.qty ?? 0).toLocaleString(),s:'5,000 ordered'},
+                      {l:'Value',v:`$${((selectedOrder.value/1000) ?? 0).toFixed(0)}k`,s:'$17.50/unit'},
                       {l:'Due Date',v:selectedOrder.dueDate,s:'12 days left'},
                       {l:'Factory',v:selectedOrder.factory?.split(' ')[0]||'TBD',s:'Dhaka, BD'},
-                      {l:'Progress',v:`${selectedOrder.progress}%`,s:`${Math.floor(selectedOrder.qty * selectedOrder.progress / 100).toLocaleString()} pcs`},
+                      {l:'Progress',v:`${selectedOrder.progress}%`,s:`${(Math.floor(selectedOrder.qty * selectedOrder.progress / 100) ?? 0).toLocaleString()} pcs`},
                     ].map(i=> <div key={i.l} className="p-3 rounded-xl bg-white/5 border border-white/5"><div className="text-[11px] text-slate-500 mb-1">{i.l}</div><div className="font-mono text-[15px] leading-tight">{i.v}</div><div className="text-[10px] text-slate-600 mt-0.5">{i.s}</div></div>)}
                   </div>
 
@@ -4411,7 +4411,7 @@ export default function App() {
                           <div key={t.task}>
                             <div className="flex justify-between text-[11px] mb-1">
                               <span className="text-slate-300">{t.task}</span>
-                              <span className="font-mono text-slate-500">{t.done.toLocaleString()}/{t.total.toLocaleString()}</span>
+                              <span className="font-mono text-slate-500">{(t.done ?? 0).toLocaleString()}/{(t.total ?? 0).toLocaleString()}</span>
                             </div>
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -5118,7 +5118,7 @@ export default function App() {
                     <div className="flex items-center gap-3 mt-1 text-[13px] text-slate-400">
                       <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{selectedFactory.city}, {selectedFactory.country}</span>
                       <span>•</span>
-                      <span>{selectedFactory.workers.toLocaleString()} workers</span>
+                      <span>{(selectedFactory.workers ?? 0).toLocaleString()} workers</span>
                       <span>•</span>
                       <span>{selectedFactory.type}</span>
                     </div>
@@ -5512,9 +5512,9 @@ export default function App() {
                   {/* PO Header Info */}
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                     {[
-                      {l:'Quantity',v:selectedPO.qty.toLocaleString(),s:`${selectedPO.qty.toLocaleString()} pcs ordered`},
-                      {l:'Unit Price',v:`$${selectedPO.unitPrice.toFixed(2)}`,s:'Per piece'},
-                      {l:'Total Value',v:`$${(selectedPO.totalValue/1000).toFixed(0)}k`,s:selectedPO.currency},
+                      {l:'Quantity',v:(selectedPO.qty ?? 0).toLocaleString(),s:`${(selectedPO.qty ?? 0).toLocaleString()} pcs ordered`},
+                      {l:'Unit Price',v:`$${(selectedPO.unitPrice ?? 0).toFixed(2)}`,s:'Per piece'},
+                      {l:'Total Value',v:`$${((selectedPO.totalValue/1000) ?? 0).toFixed(0)}k`,s:selectedPO.currency},
                       {l:'Delivery',v:selectedPO.deliveryDate.slice(5),s:`${selectedPO.incoterm} • ${selectedPO.paymentTerms}`},
                       {l:'Order Date',v:selectedPO.orderDate.slice(5),s:'Placed'},
                     ].map(i=> <div key={i.l} className="p-3 rounded-xl bg-white/5 border border-white/5"><div className="text-[11px] text-slate-500 mb-1">{i.l}</div><div className="font-mono text-[15px]">{i.v}</div><div className="text-[10px] text-slate-600 mt-0.5">{i.s}</div></div>)}
@@ -5577,7 +5577,7 @@ export default function App() {
                               <span className="text-[13px] font-medium">{so.supplierName}</span>
                               <span className="text-[11px] text-slate-500">{so.supplierCountry}</span>
                             </div>
-                            <div className="text-[11px] text-slate-500">{so.product} • {so.qty.toLocaleString()} units • {so.status}</div>
+                            <div className="text-[11px] text-slate-500">{so.product} • {(so.qty ?? 0).toLocaleString()} units • {so.status}</div>
                           </div>
                           <div className="flex items-center gap-3">
                             <div className="text-right">
@@ -5711,8 +5711,8 @@ export default function App() {
                               </div>
                             </td>
                             <td className="px-3 py-3">
-                              <div className={`text-[15px] font-mono font-[600] ${isBestPrice?'text-emerald-400':''}`}>${quote.unitPrice.toFixed(2)}</div>
-                              <div className="text-[10px] text-slate-600">{((quote.unitPrice - (rfq?.targetPrice||0)) / (rfq?.targetPrice||1) * 100).toFixed(1)}% vs target</div>
+                              <div className={`text-[15px] font-mono font-[600] ${isBestPrice?'text-emerald-400':''}`}>${(quote.unitPrice ?? 0).toFixed(2)}</div>
+                              <div className="text-[10px] text-slate-600">{(((quote.unitPrice - (rfq?.targetPrice||0)) / (rfq?.targetPrice||1) * 100) ?? 0).toFixed(1)}% vs target</div>
                             </td>
                             <td className="px-3 py-3">
                               <div>
@@ -5801,7 +5801,7 @@ export default function App() {
                             </div>
                             <div>
                               <div className="text-[13px] font-medium">{quote.factoryName}</div>
-                              <div className="text-[10px] text-slate-500">${quote.unitPrice.toFixed(2)} / unit</div>
+                              <div className="text-[10px] text-slate-500">${(quote.unitPrice ?? 0).toFixed(2)} / unit</div>
                             </div>
                           </div>
                           <span className={`px-2 py-0.5 rounded text-[10px] border ${quote.subChain.eprRiskScore==='low'?'bg-emerald-500/10 text-emerald-400 border-emerald-500/20':'bg-red-500/10 text-red-400 border-red-500/20'}`}>{quote.subChain.eprRiskScore} EPR</span>
@@ -5920,7 +5920,7 @@ export default function App() {
                             <div className="grid grid-cols-3 gap-2 mb-3">
                               <div className="p-2 rounded-lg bg-white/5 border border-white/5 text-center">
                                 <div className="text-[10px] text-slate-500">Workers</div>
-                                <div className="text-[12px] font-mono">{f.workers.toLocaleString()}</div>
+                                <div className="text-[12px] font-mono">{(f.workers ?? 0).toLocaleString()}</div>
                               </div>
                               <div className="p-2 rounded-lg bg-white/5 border border-white/5 text-center">
                                 <div className="text-[10px] text-slate-500">EU Duty</div>
@@ -6013,7 +6013,7 @@ export default function App() {
                           <div className="grid grid-cols-2 gap-2 mt-3">
                             <div className="p-2 rounded-lg bg-white/5 border border-white/5 text-center">
                               <div className="text-[10px] text-slate-500">Unit Price</div>
-                              <div className="text-[16px] font-mono font-[600] text-white">${quote.unitPrice.toFixed(2)}</div>
+                              <div className="text-[16px] font-mono font-[600] text-white">${(quote.unitPrice ?? 0).toFixed(2)}</div>
                             </div>
                             <div className="p-2 rounded-lg bg-white/5 border border-white/5 text-center">
                               <div className="text-[10px] text-slate-500">Delivery</div>
@@ -6385,7 +6385,7 @@ export default function App() {
               </div>
               <div className="p-5 space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  {[{l:'Supplier',v:selectedInvoice.supplier},{l:'Amount',v:`$${selectedInvoice.amount.toLocaleString()} ${selectedInvoice.currency}`},{l:'Issued',v:selectedInvoice.issueDate},{l:'Due',v:selectedInvoice.dueDate}].map(i=> <div key={i.l} className="p-3 rounded-xl bg-white/5 border border-white/5"><div className="text-[11px] text-slate-500 mb-1">{i.l}</div><div className="text-[13px] font-medium">{i.v}</div></div>)}
+                  {[{l:'Supplier',v:selectedInvoice.supplier},{l:'Amount',v:`$${(selectedInvoice.amount ?? 0).toLocaleString()} ${selectedInvoice.currency}`},{l:'Issued',v:selectedInvoice.issueDate},{l:'Due',v:selectedInvoice.dueDate}].map(i=> <div key={i.l} className="p-3 rounded-xl bg-white/5 border border-white/5"><div className="text-[11px] text-slate-500 mb-1">{i.l}</div><div className="text-[13px] font-medium">{i.v}</div></div>)}
                 </div>
                 <div>
                   <div className="text-[12px] text-slate-400 mb-2">Line Items</div>
@@ -6393,7 +6393,7 @@ export default function App() {
                     {selectedInvoice.items.map((item, i) => (
                       <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5">
                         <div className="text-[12px]">{item.description}</div>
-                        <div className="text-[12px] font-mono">${item.total.toLocaleString()}</div>
+                        <div className="text-[12px] font-mono">${(item.total ?? 0).toLocaleString()}</div>
                       </div>
                     ))}
                   </div>
@@ -6407,7 +6407,7 @@ export default function App() {
                           <div className={`w-2 h-2 rounded-full ${m.status==='paid'?'bg-emerald-500':m.status==='sent'?'bg-sky-500':'bg-white/10'}`} />
                           <span className="text-[12px]">{m.stage}</span>
                         </div>
-                        <div className="text-[12px] font-mono">{m.percent}% • ${m.amount.toLocaleString()}</div>
+                        <div className="text-[12px] font-mono">{m.percent}% • ${(m.amount ?? 0).toLocaleString()}</div>
                       </div>
                     ))}
                   </div>
@@ -6447,7 +6447,7 @@ export default function App() {
                   ))}
                 </div>
                 <div className="border-2 border-dashed border-white/10 rounded-xl p-8 text-center hover:border-white/20 transition cursor-pointer relative" onClick={()=>document.getElementById('doc-upload')?.click()}>
-                  <input id="doc-upload" type="file" accept=".pdf,.jpg,.png,.docx" className="hidden" onChange={e=>{ const f=e.target.files?.[0]; if(f) addToast('success', `Document uploaded: ${f.name} (${(f.size/1024).toFixed(0)} KB)`); }} />
+                  <input id="doc-upload" type="file" accept=".pdf,.jpg,.png,.docx" className="hidden" onChange={e=>{ const f=e.target.files?.[0]; if(f) addToast('success', `Document uploaded: ${f.name} (${((f.size/1024) ?? 0).toFixed(0)} KB)`); }} />
                   <Paperclip className="w-6 h-6 mx-auto mb-2 text-slate-600" />
                   <div className="text-[13px] text-slate-400">Drop files or click to upload</div>
                   <div className="text-[11px] text-slate-600 mt-1">PDF, JPG, PNG, DOCX up to 50MB</div>
